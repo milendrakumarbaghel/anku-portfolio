@@ -1,75 +1,22 @@
-# React + TypeScript + Vite
+# Ankita Rajpoot · Developer Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A cinematic portfolio for Ankita Rajpoot, a PHP and Laravel backend developer. Midnight Obsidian pairs a real portrait and restrained 3D glass effects with a clear account of her production backend work, technical skills, and featured projects.
 
-Currently, two official plugins are available:
+## Project status
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Phase 00 is ready for review. The repository already contains a React and Vite TypeScript starter. The proposed Phase 01 covers the JavaScript and JSX foundation, baseline tooling, and protection of the private reference directory. Implementation begins with explicit phase approval.
 
-## React Compiler
+## Planning documents
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Document | Purpose |
+| --- | --- |
+| [AGENTS.md](AGENTS.md) | Persistent repository instructions, phase permissions, and expectations for source fidelity and verification. |
+| [GOALS.md](GOALS.md) | Audience, objectives, initial scope, and exclusions. |
+| [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md) | Section requirements, résumé-backed content, reference inventory, and quality checks. |
+| [DESIGN_SYSTEM.md](DESIGN_SYSTEM.md) | Midnight Obsidian tokens, photography, responsive layouts, and UI states. |
+| [ANIMATION_PLAN.md](ANIMATION_PLAN.md) | Section choreography, animation ownership, quality tiers, fallbacks, and cleanup. |
+| [DEVELOPMENT_ROADMAP.md](DEVELOPMENT_ROADMAP.md) | Proposed phases, deliverables, and acceptance criteria. |
 
-## Expanding the ESLint configuration
+## Reference materials
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
-
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+The local `references/` directory contains the prototype, two résumés, and three original portraits. The portraits are available as PNGs. The brief lists WebP paths, which are absent. The [requirements inventory](PROJECT_REQUIREMENTS.md#reference-inventory) records the exact filenames. Keep original references private and publish only the intended portrait derivatives and approved professional and contact content.
