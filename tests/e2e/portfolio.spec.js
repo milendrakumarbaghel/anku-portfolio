@@ -92,7 +92,9 @@ test.describe('Ankita Rajpoot Portfolio E2E', () => {
 
     // Animations remain enabled without a navbar play/pause toggle
     await expect(page.locator('html')).toHaveAttribute('data-motion', 'full')
-    await expect(page.getByRole('button', { name: /Pause animations|Resume animations/i })).toHaveCount(0)
+    await expect(
+      page.getByRole('button', { name: /Pause animations|Resume animations/i }),
+    ).toHaveCount(0)
 
     expect(pageErrors).toEqual([])
     expect(consoleErrors).toEqual([])
