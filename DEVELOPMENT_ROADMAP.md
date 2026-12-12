@@ -2,6 +2,8 @@
 
 Complete and review each phase independently. Begin the next phase only after the user explicitly authorizes it. Git commits, pushes and deployment each require explicit authorization for that action.
 
+Phases 00 and 01 are complete. **Phase 01 is awaiting review.** The Phase 01 brief expands the original milestones into the sequence below, with the design system as the next proposed step.
+
 ## Phase 00 — Planning
 
 **Deliverables**
@@ -16,62 +18,56 @@ Complete and review each phase independently. Begin the next phase only after th
 - The reference inventory identifies `portfolio-prototype.png`, both named résumé PDFs and the three `ankita-01.png`, `ankita-02.png` and `ankita-03.png` portraits. The three corresponding `.webp` reference paths specified in the brief are missing.
 - Verify document links, Markdown whitespace and repository status. Leave implementation and publishing for separately authorized work.
 
-## Phase 01 — JavaScript foundation and private asset boundary
+## Phase 01 — Project initialization and development foundation
 
 **Deliverables**
 
 - Convert the existing Vite starter to JavaScript and JSX. Update the `index.html` entry, `src/main.tsx`, `src/App.tsx`, and `vite.config.ts` together. Move ESLint coverage to JS and JSX, replace the `tsc -b` build step, remove obsolete TypeScript tooling, and configure Tailwind CSS and the design tokens.
-- Establish component, content, animation and asset boundaries. The existing `references/` directory is untracked and absent from `.gitignore`. Add an ignore rule, keep originals out of public assets and the build output, and define a separate path for optimized photo derivatives.
+- Establish component, content, animation and asset boundaries. Ignore `references/`, keep originals out of public assets and the build output, and define a separate path for optimized photo derivatives.
 - Check official installation guidance, runtime requirements, peer dependencies and licenses for the packages introduced in this phase. Perform the same checks for libraries, copied UI snippets, fonts and other assets when their integration phase is authorized.
 
 **Acceptance criteria**
 
 - The app starts and previews using JavaScript and JSX. The build and lint scripts pass without a TypeScript compilation step.
 - The production output contains a minimal responsive shell and excludes private reference material and personal contact details.
-- Dependency choices are recorded with upstream guidance, compatible versions and applicable license or attribution obligations. Add packages as their work is authorized and needed.
+- Dependency choices are recorded with upstream guidance, compatible versions and applicable license or attribution obligations. Verify the animation stack in a temporary browser test and remove the harness afterward.
 
-## Phase 02 — Content and responsive page structure
+**Verification record**
 
-**Deliverables**
+- Converted the root starter to React with JSX, StrictMode, Tailwind CSS 4, Vite aliases, ESLint, and Prettier. See the [setup and compatibility notes](README.md#stack-and-compatibility).
+- The six original references had entered Git history by the start of Phase 01. They were removed from the index, preserved locally, and excluded from future tracking. The dev server returned HTTP 403 for each original.
+- A temporary Chromium test verified GSAP timeline completion, ScrollTrigger registration, Motion rendering, Lenis cleanup, a Fiber WebGL2 canvas with Drei and postprocessing, and teardown under StrictMode. The test observed Fiber's upstream `THREE.Clock` deprecation and a driver warning during pixel readback. The temporary scene was removed.
+- The foundation screen passed responsive browser checks from 320 to 1440 CSS pixels. It loads without WebGL or animation engines.
 
-- Reconcile the two résumés into a structured source for employment, achievements, technical skills, project contributions and education. Resolve factual discrepancies with the user before publishing the affected claims.
-- Create the semantic page structure with a static hero portrait and monogram, navigation, About, achievements, skills, experience, the six cases, architecture explanation, education, contact area and footer. Use Lucide React for interface icons where they help explain controls or status.
-- Review how the black-outfit original crops for desktop and mobile. Prepare only the selected derivatives with non-destructive cropping, optional background removal and responsive image optimization.
-
-**Acceptance criteria**
-
-- Professional claims, case study contributions and education are traceable to the résumés or a user correction. Project scope and outcomes remain faithful to what those sources substantiate.
-- The supplied photographs' source files are untouched. Review derivatives against the originals for face, skin tone, expression and body proportions. Approved public contact fields and social URLs are explicitly confirmed, and any still awaiting approval are omitted.
-- Static content works with keyboard and touch, clear focus, sensible reading order, and layouts that fit phone, tablet, laptop and wide desktop viewports without horizontal overflow.
-- The architecture explanation is understandable as a static, illustrative flow and uses fictional data.
-
-## Phase 03 — Cinematic hero and scroll storytelling
+## Phase 02 — Design System & Frontend Foundation
 
 **Deliverables**
 
-- Build the AR monogram preloader, floating navigation and lazy-loaded Three.js portrait composition with React Three Fiber and Drei. Add glass and metal materials, orbitals, pointer lighting and camera motion, with a restrained React Three Postprocessing pass where profiling supports it.
-- Add the GSAP and ScrollTrigger storytelling timelines and Lenis integration according to the animation plan. Use Motion for the mobile menu. Introduce reduced motion and quality tiers alongside the enhanced experience.
+- Establish reusable typography, color, spacing, layout, and control styles from the [design system](DESIGN_SYSTEM.md). Check font licensing, loading cost, and the final muted text color.
+- Establish the shared motion preferences, fallback behavior, and lifecycle conventions required by the [animation plan](ANIMATION_PLAN.md).
 
 **Acceptance criteria**
 
-- The static hero renders promptly. The 3D enhancement loads independently, and a long load, failure or WebGL context loss leaves the portrait and navigation usable.
-- Verify keyboard access through initial load, native anchors and scrolling, touch layouts, reduced motion and WebGL-disabled operation. The preloader releases the page even when 3D fails.
-- Verify one owner per animated property, correct cleanup on remount and resize behavior. Offscreen or hidden-tab rendering pauses as planned, and reentry restores the experience without starting duplicate loops.
+- Demonstrate keyboard focus, readable contrast, touch targets, reduced motion, and responsive layouts without horizontal overflow from phone to wide desktop.
+- Reusable primitives share the same tokens and remain independent of heavy scene code.
 
-## Phase 04 — Skills, case studies and architecture interaction
+## Phases 03–11 — Section delivery and motion
 
-**Deliverables**
+Each row is a separate approval and review milestone. Match professional claims to the [résumé-backed content baseline](PROJECT_REQUIREMENTS.md#professional-content-baseline). Review each section on keyboard, touch, and pointer devices and in reduced-motion mode.
 
-- Add the interactive skills universe, experience and statistics reveals, featured case interactions, animated request flow, magnetic controls and footer details.
-- Use Motion for component states, GSAP and ScrollTrigger for page timelines, and Three.js for scene work. Select any parts from React Bits, Aceternity UI, Magic UI, Animate UI, Motion Primitives or UIverse only where they fit the project and their source and license have been verified.
+| Phase | Deliverable                    | Acceptance criteria                                                                                                                                                                                                                                         |
+| ----- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 03    | Preloader and navbar           | The AR intro is skippable and bounded. Deep links reach their destination. The mobile menu supports keyboard navigation and restores focus on dismissal.                                                                                                    |
+| 04    | Cinematic hero                 | Review the black-outfit portrait crop against the original on desktop and mobile. Preserve facial features, expression, skin tone, and proportions. A still portrait and navigation remain usable through delayed loading, WebGL failure, and context loss. |
+| 05    | About and achievements         | Use an approved supporting portrait and verified copy. Statistics expose their final values to assistive technology and associate production scale with Bettor Fantasy.                                                                                     |
+| 06    | Technical skills universe      | Keyboard, touch, and pointer users can select skills. Every group has readable HTML content with the scene disabled.                                                                                                                                        |
+| 07    | Experience timeline            | Display verified titles, date ranges, and contributions, with the latest role first and an accurate account of the transition to project lead.                                                                                                              |
+| 08    | Featured projects              | All six case studies are accessible, with clear focus movement for expanded content and verified technology labels and outcomes.                                                                                                                            |
+| 09    | Backend architecture           | Verify play, pause, resume, replay, and direct step selection for the request and payment-status branch. Use fictional data, local simulation, and an equivalent text flow.                                                                                 |
+| 10    | Education, contact, and footer | Verify both degrees, dates, and institutions. Include only approved public contact channels and downloads. Test return-to-top navigation.                                                                                                                   |
+| 11    | Advanced animations            | Tune GSAP, ScrollTrigger, Motion, Lenis, and 3D transitions with one owner per animated property. Verify cleanup, native scrolling fallbacks, hidden-tab pauses, and offscreen rendering behavior.                                                          |
 
-**Acceptance criteria**
-
-- Case details and skill information are discoverable by keyboard, touch and pointer. The front-end request visualization can be followed with static labels and controls even when motion is disabled.
-- Verify play, pause, resume, replay, and direct step selection for the illustrative request and payment-status branch. Both flows stay local to the browser and support manual navigation with reduced motion.
-- Verify small screens and reduced-motion behavior, focus movement for any dialogs or expanded content, and usability of navigation and contact information without hover.
-
-## Phase 05 — Production readiness and review
+## Phase 12 — Optimization and testing
 
 **Deliverables**
 
@@ -85,8 +81,12 @@ Complete and review each phase independently. Begin the next phase only after th
 - Audit keyboard flow, focus visibility, text contrast, asset loading and unresolved console errors. Confirm the build contains only approved public photos, content and contact channels. Check that the original résumé PDFs and other private references are absent from the output.
 - Deliver the production-readiness report for user review. Any publishing action has its own authorization.
 
+## Phase 13 — Deployment
+
+After explicit deployment approval, publish the reviewed build to the agreed destination. Verify the live page, navigation, approved assets, and privacy boundaries. Record the release location and verification results.
+
 ## Phase handoff
 
-After each implementation phase, report completed work, files changed, dependencies added, verification results, known limitations and the proposed next phase. Run lint, build and phase-specific checks with the existing toolchain where applicable. Report checks that could not be run and their blockers.
+After each phase, report completed work, files changed, dependencies added, verification results, known limitations and the proposed next phase. Run lint, build and phase-specific checks with the existing toolchain where applicable. Report checks that could not be run and their blockers. End the report with a suggested one-line Git commit message summarizing the phase’s changes.
 
-**Proposed next phase** is Phase 01, JavaScript foundation and private asset boundary, after review of the planning documents.
+**Proposed next phase** is Phase 02, Design System & Frontend Foundation, after Phase 01 review and explicit authorization.

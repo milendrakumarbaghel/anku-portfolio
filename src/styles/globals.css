@@ -1,0 +1,59 @@
+@import 'tailwindcss' source('../');
+
+@theme {
+  --color-background: #05080c;
+  --color-surface: #101820;
+  --color-accent: #00d9ff;
+  --color-primary: #f8fafc;
+  --color-muted: #94a3b8;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    color: var(--color-primary);
+    background: var(--color-background);
+  }
+}
+
+.foundation {
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 15%, rgb(0 217 255 / 8%), transparent 60%);
+}
+
+.foundation::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgb(148 163 184 / 6%) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(148 163 184 / 6%) 1px, transparent 1px);
+  background-position: center;
+  background-size: 4rem 4rem;
+  mask-image: radial-gradient(ellipse at center, black, transparent 75%);
+}
+
+.monogram {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  color: var(--color-accent);
+  font:
+    italic 800 2.5rem/1 Arial,
+    sans-serif;
+  letter-spacing: -0.055em;
+}
+
+.monogram::before,
+.monogram::after {
+  content: '';
+  width: 4rem;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgb(0 217 255 / 55%));
+}
+
+.monogram::after {
+  transform: scaleX(-1);
+}

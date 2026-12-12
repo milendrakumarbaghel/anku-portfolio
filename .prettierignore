@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+references/
+screenshots/
+playwright-report/
+test-results/
+package-lock.json
+
+# Keep the approved planning documents in their original Markdown layout.
+AGENTS.md
+GOALS.md
+PROJECT_REQUIREMENTS.md
+DESIGN_SYSTEM.md
+ANIMATION_PLAN.md

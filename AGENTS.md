@@ -28,3 +28,5 @@ Postman CLI is installed on this device, and can be used for API Engineering wor
 ## Phase closeout
 
 Run the checks relevant to the changed files. For implementation phases, run lint and a production build and verify the changed behaviors. Report work completed, files changed, dependencies added, verification results, known issues or limitations, and the proposed next phase.
+
+End every phase report, including planning, with one suggested Git commit message on a single line summarizing that phase’s changes.
