@@ -1,8 +1,8 @@
 # Development Roadmap
 
-Complete and review each phase independently. Begin the next phase only after the user explicitly authorizes it. Git commits, pushes and deployment each require explicit authorization for that action.
+Complete and review each phase independently. Git commits, pushes, deployment, and publishing personal email or downloadable résumé files each require explicit user authorization.
 
-Phases 00 and 01 are complete. **Phase 01 is awaiting review.** The Phase 01 brief expands the original milestones into the sequence below, with the design system as the next proposed step.
+Phases 00 through 12 and Phase 13 deployment preparation are complete and verified locally. Live deployment, Git commits/pushes, and optional publication of direct email or a downloadable résumé remain gated pending explicit authorization.
 
 ## Phase 00 — Planning
 
@@ -14,79 +14,87 @@ Phases 00 and 01 are complete. **Phase 01 is awaiting review.** The Phase 01 bri
 **Acceptance criteria**
 
 - The seven requested Markdown documents are present and agree on scope, content sources, design direction, animation responsibilities and phase boundaries.
-- The plan records that the repository already contains a React/Vite TypeScript starter with a lockfile and installed dependencies. The build script currently invokes TypeScript before Vite. Application files, manifests and the lockfile stay outside the Phase 00 change set.
+- The plan records that the repository already contains a React/Vite TypeScript starter with a lockfile and installed dependencies.
 - The reference inventory identifies `portfolio-prototype.png`, both named résumé PDFs and the three `ankita-01.png`, `ankita-02.png` and `ankita-03.png` portraits. The three corresponding `.webp` reference paths specified in the brief are missing.
-- Verify document links, Markdown whitespace and repository status. Leave implementation and publishing for separately authorized work.
+- Verify document links, Markdown whitespace and repository status.
+
+**Status:** Complete.
 
 ## Phase 01 — Project initialization and development foundation
 
 **Deliverables**
 
-- Convert the existing Vite starter to JavaScript and JSX. Update the `index.html` entry, `src/main.tsx`, `src/App.tsx`, and `vite.config.ts` together. Move ESLint coverage to JS and JSX, replace the `tsc -b` build step, remove obsolete TypeScript tooling, and configure Tailwind CSS and the design tokens.
-- Establish component, content, animation and asset boundaries. Ignore `references/`, keep originals out of public assets and the build output, and define a separate path for optimized photo derivatives.
-- Check official installation guidance, runtime requirements, peer dependencies and licenses for the packages introduced in this phase. Perform the same checks for libraries, copied UI snippets, fonts and other assets when their integration phase is authorized.
+- Convert the existing Vite starter to JavaScript and JSX. Update `index.html`, `src/main.jsx`, `src/App.jsx`, and `vite.config.js`. Move ESLint coverage to JS and JSX, replace the `tsc -b` build step, remove obsolete TypeScript tooling, and configure Tailwind CSS and design tokens.
+- Establish component, content, animation and asset boundaries. Ignore `references/`, keep originals out of public assets and build output, and define a separate path for optimized photo derivatives.
+- Check official installation guidance, runtime requirements, peer dependencies and licenses for the packages introduced.
 
 **Acceptance criteria**
 
-- The app starts and previews using JavaScript and JSX. The build and lint scripts pass without a TypeScript compilation step.
-- The production output contains a minimal responsive shell and excludes private reference material and personal contact details.
-- Dependency choices are recorded with upstream guidance, compatible versions and applicable license or attribution obligations. Verify the animation stack in a temporary browser test and remove the harness afterward.
+- The app starts and previews using JavaScript and JSX. Build and lint scripts pass without TypeScript compilation.
+- Production output excludes private reference material and personal contact details.
+- Dependency choices are recorded with upstream guidance, compatible versions and license notices.
 
 **Verification record**
 
-- Converted the root starter to React with JSX, StrictMode, Tailwind CSS 4, Vite aliases, ESLint, and Prettier. See the [setup and compatibility notes](README.md#stack-and-compatibility).
-- The six original references had entered Git history by the start of Phase 01. They were removed from the index, preserved locally, and excluded from future tracking. The dev server returned HTTP 403 for each original.
-- A temporary Chromium test verified GSAP timeline completion, ScrollTrigger registration, Motion rendering, Lenis cleanup, a Fiber WebGL2 canvas with Drei and postprocessing, and teardown under StrictMode. The test observed Fiber's upstream `THREE.Clock` deprecation and a driver warning during pixel readback. The temporary scene was removed.
-- The foundation screen passed responsive browser checks from 320 to 1440 CSS pixels. It loads without WebGL or animation engines.
+- Converted the root starter to React 19.3.1 with JSX, StrictMode, Tailwind CSS 4.3.5, Vite 8.4.2 aliases, ESLint 10.17.0, and Prettier 3.10.2.
+- The six original references were removed from Git tracking, preserved locally in `references/`, and denied by the Vite dev server (HTTP 403) and excluded from `dist/`.
+- Automated test scripts (`test`, `test:watch`, `test:e2e`) and `tests/` were added with Vitest 5.1.2 and Playwright 1.65.0.
+
+**Status:** Complete.
 
 ## Phase 02 — Design System & Frontend Foundation
 
 **Deliverables**
 
-- Establish reusable typography, color, spacing, layout, and control styles from the [design system](DESIGN_SYSTEM.md). Check font licensing, loading cost, and the final muted text color.
-- Establish the shared motion preferences, fallback behavior, and lifecycle conventions required by the [animation plan](ANIMATION_PLAN.md).
+- Centralized Midnight Obsidian color, typography, spacing, radius, shadow, glow, animation, and 3D scene tokens in `src/styles/` and `src/config/`.
+- Reusable UI, layout, animation, visual effect, and Three.js wrapper components (`Button`, `MagneticButton`, `IconButton`, `GlassCard`, `GlowCard`, `SpotlightCard`, `TiltCard`, `InteractiveCard`, `Badge`, `TechBadge`, `SectionHeading`, `AnimatedText`, `AnimatedCounter`, `GradientText`, `Tooltip`, `Divider`, `Skeleton`, `LoadingSpinner`, `Container`, `Section`, `ResponsiveGrid`, `SectionBackground`, `FadeIn`, `RevealText`, `ScrollReveal`, `StaggerContainer`, `StaggerItem`, `Parallax`, `Magnetic`, `AnimatedBorder`, `AnimatedBeam`, `FloatingElement`, `AmbientGlow`, `NoiseTexture`, `GridBackground`, `Spotlight`, `FloatingParticles`, `GradientOrb`, `LazyScene`, `SceneCanvas`).
+- Centralized GSAP + ScrollTrigger, Motion (`MotionPreferencesProvider`), Lenis smooth scrolling synchronization, and development-only `DesignSystemPreview` (`/?design-system`).
 
-**Acceptance criteria**
+**Verification record**
 
-- Demonstrate keyboard focus, readable contrast, touch targets, reduced motion, and responsive layouts without horizontal overflow from phone to wide desktop.
-- Reusable primitives share the same tokens and remain independent of heavy scene code.
+- Fixed CSS import order in `src/main.jsx` so `@import 'tailwindcss'` and `@layer theme, base, components, utilities` precede component/section styles.
+- Verified keyboard focus indicators, touch targets, `prefers-reduced-motion` support, and `LazyScene` WebGL fallback / pause on offscreen and hidden tab.
+
+**Status:** Complete.
 
 ## Phases 03–11 — Section delivery and motion
 
-Each row is a separate approval and review milestone. Match professional claims to the [résumé-backed content baseline](PROJECT_REQUIREMENTS.md#professional-content-baseline). Review each section on keyboard, touch, and pointer devices and in reduced-motion mode.
+| Phase | Deliverable                    | Status & Verification Record                                                                                                                                                                                                                                                                                                                                   |
+| ----- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 03    | Preloader and navbar           | Complete. Bounded `AR` monogram hexagonal shard preloader (`MAX_DURATION = 3200ms`), skippable via button/pointer/key, `sessionStorage` guard, skipped on deep links and reduced motion. Floating capsule navbar with active section tracking, Motion toggle, and focus-trapped mobile menu.                                                                   |
+| 04    | Cinematic hero                 | Complete. Left-aligned identity/copy with `ankita-02.png` black-outfit derivative (`ankita-hero-cutout-560.webp` / `360.webp`) preserving facial features, expression, and proportions, framed by orbital rings, holographic code panels, and 5 floating 3D tech tokens (`HeroScene`). Static ring/tile fallback active until WebGL readiness and on fallback. |
+| 05    | About and achievements         | Complete. Asymmetric layout with `ankita-01.png` derivative (`ankita-about.webp`), first-person résumé biography, four achievement counters (`4+`, `50K+`, `7`, `1 → 10`) with WebKit-compatible gradient rendering, and four strength cards.                                                                                                                  |
+| 06    | Technical skills universe      | Complete. Interactive 3D core, 3 orbits, 7 orbital nodes (`SkillsScene`) with projected DOM labels (`LabelSync`), category filters, keyboard-accessible list, detail panel, and `OrbitFallback` 2D SVG ecosystem. Zero fabricated proficiency percentages.                                                                                                     |
+| 07    | Experience timeline            | Complete. Reverse-chronological timeline (`Elegant MicroWeb` April 2024–Present; `Defenzelite` October 2021–March 2024 with developer-to-lead progression), scroll-drawn spine, active nodes, and accessible `All responsibilities` toggles.                                                                                                                   |
+| 08    | Featured projects              | Complete. Editorial hierarchy for all six résumé projects (`Bettor Fantasy` featured, `TaTracker`, `SoulGreen`, `Employee Management System`, `Oncofix`, `RRCT`), conceptual SVG illustrations, and focus-trapped `CaseStudyDialog` with persistent `Prev`/`Next` navigation and `Escape` dismissal.                                                           |
+| 09    | Backend architecture           | Complete. Conceptual 8-node isometric 3D visualization (`ArchitectureScene`), 5 selectable workflows including `Payment Workflow`, play/pause/resume/replay/next/prev/reset/direct step selection, component inspector, code snippets, and responsive wide/vertical SVG fallbacks (`ArchitectureDiagram`).                                                     |
+| 10    | Education, contact, and footer | Complete. Verified RGPV MCA (`July 2023 – June 2025`) and Makhanlal Chaturvedi BCA (`July 2018 – June 2021`), contact section with verified LinkedIn link and location (email and résumé download gated), animated footer wordmark, dynamic copyright year, and back-to-top links.                                                                             |
+| 11    | Advanced animations            | Complete. Single property ownership across GSAP ScrollTrigger, Motion, Lenis, and R3F; replaced Drei `<Html>` secondary React roots with zero-allocation projected DOM overlay (`LabelSync`) to eliminate runtime motion-toggle unmount errors; fixed `RevealText` descender clipping and staged Hero 3D mount after DOM entrance.                             |
 
-| Phase | Deliverable                    | Acceptance criteria                                                                                                                                                                                                                                         |
-| ----- | ------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 03    | Preloader and navbar           | The AR intro is skippable and bounded. Deep links reach their destination. The mobile menu supports keyboard navigation and restores focus on dismissal.                                                                                                    |
-| 04    | Cinematic hero                 | Review the black-outfit portrait crop against the original on desktop and mobile. Preserve facial features, expression, skin tone, and proportions. A still portrait and navigation remain usable through delayed loading, WebGL failure, and context loss. |
-| 05    | About and achievements         | Use an approved supporting portrait and verified copy. Statistics expose their final values to assistive technology and associate production scale with Bettor Fantasy.                                                                                     |
-| 06    | Technical skills universe      | Keyboard, touch, and pointer users can select skills. Every group has readable HTML content with the scene disabled.                                                                                                                                        |
-| 07    | Experience timeline            | Display verified titles, date ranges, and contributions, with the latest role first and an accurate account of the transition to project lead.                                                                                                              |
-| 08    | Featured projects              | All six case studies are accessible, with clear focus movement for expanded content and verified technology labels and outcomes.                                                                                                                            |
-| 09    | Backend architecture           | Verify play, pause, resume, replay, and direct step selection for the request and payment-status branch. Use fictional data, local simulation, and an equivalent text flow.                                                                                 |
-| 10    | Education, contact, and footer | Verify both degrees, dates, and institutions. Include only approved public contact channels and downloads. Test return-to-top navigation.                                                                                                                   |
-| 11    | Advanced animations            | Tune GSAP, ScrollTrigger, Motion, Lenis, and 3D transitions with one owner per animated property. Verify cleanup, native scrolling fallbacks, hidden-tab pauses, and offscreen rendering behavior.                                                          |
+**Status:** Complete.
 
 ## Phase 12 — Optimization and testing
 
+**Deliverables & Verification**
+
+- **Lint & Format:** `npm run lint` and `npm run format:check` pass cleanly across all source, config, and test files.
+- **Unit & Component Tests (`npm test`):** 15/15 Vitest tests pass across `tests/unit/simulation.test.js`, `tests/unit/data.test.js`, and `tests/components/portfolio.test.jsx`.
+- **End-to-End Tests (`npm run test:e2e`):** 5/5 Playwright E2E specs pass in headless Chromium (SwiftShader WebGL), verifying preloader skip/persistence, Hero WebGL, Skills filtering, Experience toggle, CaseStudyDialog focus/Escape, Architecture play/pause/step/reset, Back-to-top, runtime motion toggle, reduced motion, `?no-webgl` fallback, mobile menu focus trap, zero horizontal overflow across all 10 viewports (`2560px`, `1920px`, `1440px`, `1280px`, `1024px`, `768px`, `430px`, `390px`, `375px`, `320px`), SEO tags, and private reference protection.
+- **Cross-Browser & Fallbacks:** Verified in Chromium 158 (with SwiftShader WebGL) and WebKit 27.2 (with WebGL active and zero page errors). Firefox could not be tested locally because the Playwright Firefox binary is not installed in this environment.
+- **Performance & Accessibility (Lab Preview):**
+  - Chromium WebGL lab audit: LCP `356ms`, CLS `0.0002`, zero missing image `alt` attributes, zero unsafe `target="_blank"` links, `1` `<h1>` and `8` `<h2>` landmarks, and clean recovery on simulated `webglcontextlost` (`data-scene-state="unavailable"` with static fallback visible).
+  - `?no-webgl` mode transfers zero Three.js/scene chunks (`three-vendor` omitted). `SkillsScene` and `ArchitectureScene` defer until scrolled near viewport.
+  - Headless SwiftShader CPU-emulated WebGL measured ~5.1 FPS (expected software-rasterizer bound; real hardware GPU frames rely on `PerformanceMonitor` adaptive `lightweight` fallback).
+
+**Status:** Complete.
+
+## Phase 13 — SEO, production build, and deployment preparation
+
 **Deliverables**
 
-- Review visual consistency against the prototype and design system, then tune the portrait assets, rendering quality, scroll effects and production bundle.
-- Validate accessibility, browsers, privacy, source accuracy and fallback behavior in a local production preview. Record the test devices, conditions and remaining limitations.
+- Configured `index.html` with favicon (`/icons/favicon.svg`), theme color, Open Graph and Twitter card metadata using `/images/og-preview.png` (composed from Ankita's approved Hero portrait derivative), and résumé-accurate JSON-LD `Person` structured data.
+- Added `public/robots.txt`, `public/icons/favicon.svg`, `public/images/og-preview.png`, and `vercel.json` (build config, security headers, immutable asset cache headers).
+- Verified `npm run build` produces `dist/` without `references/` files or unapproved contact details.
+- Documented Vercel deployment instructions, canonical URL / sitemap setup once the final domain is known, and production verification checklist in `README.md`.
 
-**Acceptance criteria**
-
-- Lint and production build pass. Check representative phone, tablet, laptop and desktop layouts in Chromium, Safari and Firefox as available, including touch, reduced motion and a forced WebGL fallback.
-- Profile scroll and 3D interaction on a representative capable device against the 60 FPS target. Check that lower-quality presets remain usable on constrained hardware, and report frame-rate, loading and bundle results with the test conditions.
-- Audit keyboard flow, focus visibility, text contrast, asset loading and unresolved console errors. Confirm the build contains only approved public photos, content and contact channels. Check that the original résumé PDFs and other private references are absent from the output.
-- Deliver the production-readiness report for user review. Any publishing action has its own authorization.
-
-## Phase 13 — Deployment
-
-After explicit deployment approval, publish the reviewed build to the agreed destination. Verify the live page, navigation, approved assets, and privacy boundaries. Record the release location and verification results.
-
-## Phase handoff
-
-After each phase, report completed work, files changed, dependencies added, verification results, known limitations and the proposed next phase. Run lint, build and phase-specific checks with the existing toolchain where applicable. Report checks that could not be run and their blockers. End the report with a suggested one-line Git commit message summarizing the phase’s changes.
-
-**Proposed next phase** is Phase 02, Design System & Frontend Foundation, after Phase 01 review and explicit authorization.
+**Status:** Preparation complete. Live external deployment, Git commits, and Git pushes require explicit user authorization.

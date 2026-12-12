@@ -1,0 +1,64 @@
+@layer components {
+  .glass-card {
+    position: relative;
+    min-width: 0;
+    padding: clamp(1.25rem, 2.3vw, 2rem);
+    background:
+      linear-gradient(140deg, rgb(210 237 255 / 4%), transparent 65%), var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-glass);
+  }
+  @supports (backdrop-filter: blur(12px)) {
+    .glass-card {
+      background-color: var(--color-glass);
+      backdrop-filter: blur(12px);
+    }
+  }
+  .glow-card {
+    border-color: var(--color-line-accent);
+    background-image: radial-gradient(ellipse at 80% 130%, var(--glow), transparent 65%);
+    box-shadow:
+      var(--shadow-glass),
+      0 8px 52px -25px var(--glow);
+  }
+  .interactive-card {
+    isolation: isolate;
+    overflow: clip;
+    transition:
+      border-color var(--control-duration),
+      box-shadow 0.4s var(--ease-standard);
+  }
+  .interactive-card:is(:hover, :focus-within) {
+    border-color: var(--color-line-accent);
+    box-shadow:
+      var(--shadow-glass),
+      0 20px 60px -30px rgb(0 217 255 / 35%);
+  }
+  .interactive-card-border {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background: conic-gradient(
+      from var(--border-angle),
+      transparent 70%,
+      var(--color-accent),
+      transparent 95%
+    );
+    mask:
+      linear-gradient(black 0 0) content-box,
+      linear-gradient(black 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .interactive-card:is(:hover, :focus-within) > .interactive-card-border {
+    opacity: 1;
+  }
+  html[data-motion='full'] .interactive-card:is(:hover, :focus-within) > .interactive-card-border {
+    animation: border-rotation 3.2s linear infinite;
+  }
+}

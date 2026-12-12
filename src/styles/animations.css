@@ -1,0 +1,66 @@
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 30deg;
+  inherits: false;
+}
+
+.animated-border::after,
+.animated-beam::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.animated-border::after {
+  padding: 1px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--border-angle),
+    transparent 65%,
+    var(--color-accent),
+    transparent
+  );
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
+}
+
+.animated-beam::after {
+  width: 35%;
+  background: linear-gradient(90deg, transparent, var(--color-accent) 80%, white, transparent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animated-border[data-running='true']::after {
+    animation: border-rotation var(--effect-duration) linear infinite;
+  }
+  .animated-beam[data-running='true']::after {
+    animation: beam-crossing var(--effect-duration) linear infinite;
+  }
+  .floating-element[data-running='true'] {
+    animation: gentle-float var(--effect-duration) ease-in-out infinite;
+  }
+}
+
+@keyframes border-rotation {
+  to {
+    --border-angle: 390deg;
+  }
+}
+
+@keyframes beam-crossing {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(290%);
+  }
+}
+
+@keyframes gentle-float {
+  50% {
+    transform: translateY(calc(-1 * var(--float-height)));
+  }
+}

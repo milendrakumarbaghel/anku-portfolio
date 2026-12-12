@@ -1,0 +1,50 @@
+@theme static {
+  --font-display: 'Space Grotesk', 'Avenir Next', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --color-background: #05080c;
+  --color-background-secondary: #0a1017;
+  --color-surface: #101820;
+  --color-elevated: #17232e;
+  --color-accent: #00d9ff;
+  --color-accent-secondary: #0891b2;
+  --color-accent-subtle: #164e63;
+  --color-primary: #f8fafc;
+  --color-secondary: #cbd5e1;
+  --color-muted: #94a3b8;
+  --color-line: rgba(148, 163, 184, 0.12);
+  --color-line-accent: rgba(0, 217, 255, 0.25);
+  --color-glass: rgba(16, 24, 32, 0.65);
+  --color-success: #61e6b4;
+  --color-warning: #ffd080;
+  --color-error: #ff8879;
+  --color-focus: #8ceeff;
+  --color-overlay: rgba(2, 6, 11, 0.8);
+  --color-disabled: #8091a5;
+  --color-disabled-surface: #18222d;
+
+  --radius-control: 0.625rem;
+  --radius-card: 1.125rem;
+  --radius-panel: 1.5rem;
+  --shadow-glass: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 18px 48px -24px rgb(0 0 0 / 0.5);
+  --shadow-cyan: 0 5px 24px -6px rgb(0 217 255 / 0.36);
+  --spacing: 0.25rem;
+  --spacing-gutter: clamp(1.125rem, 6vw, 4rem);
+  --spacing-section: clamp(3rem, 6vw, 6rem);
+  --spacing-grid: clamp(1rem, 1.8vw, 1.625rem);
+  --container-page: 80rem;
+  --container-reading: 46rem;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  --control-height: 3rem;
+  --control-duration: 180ms;
+  --glow: color-mix(in srgb, var(--color-accent) 18%, transparent);
+  --metal-edge: linear-gradient(
+    120deg,
+    rgb(226 247 255 / 25%),
+    var(--color-line) 44%,
+    var(--color-line-accent)
+  );
+}

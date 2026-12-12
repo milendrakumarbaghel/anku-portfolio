@@ -1,41 +1,109 @@
-import { Terminal } from 'lucide-react'
+import { lazy, Suspense, useMemo, useState } from 'react'
+import { MotionPreferencesProvider } from '@/providers/MotionPreferencesProvider'
+import { useMotionPreferences } from '@/hooks/useMotionPreferences'
+import { useAnchorNavigation, useInitialHash } from '@/hooks/useAnchorNavigation'
+import { supportsStudioRendering } from '@/utils/device'
+import { Preloader } from '@/sections/Preloader/Preloader'
+import { Navbar } from '@/sections/Navbar/Navbar'
+import { Hero } from '@/sections/Hero/Hero'
+import { loadHeroScene } from '@/scenes/hero/load'
+import { About } from '@/sections/About/About'
+import { Achievements } from '@/sections/Achievements/Achievements'
+import { Skills } from '@/sections/Skills/Skills'
+import { Experience } from '@/sections/Experience/Experience'
+import { Projects } from '@/sections/Projects/Projects'
+import { Architecture } from '@/sections/Architecture/Architecture'
+import { Education } from '@/sections/Education/Education'
+import { Contact } from '@/sections/Contact/Contact'
+import { Footer } from '@/sections/Footer/Footer'
 
-const technologies = ['React', 'Vite', 'Tailwind', 'Three.js', 'GSAP']
+// Development-only showcase, excluded from production builds: open /?design-system
+const DesignSystemPreview = import.meta.env.DEV
+  ? lazy(() => import('@/dev/DesignSystemPreview'))
+  : null
+
+const INTRO_KEY = 'ar:intro-played'
+
+function shouldPlayIntro(reducedMotion) {
+  if (reducedMotion || window.location.hash) return false
+  try {
+    return !sessionStorage.getItem(INTRO_KEY)
+  } catch {
+    return true
+  }
+}
+
+function waitForHeroPortrait() {
+  return new Promise((resolve) => {
+    const image = document.querySelector('.hero-portrait img')
+    if (!image || image.complete) return resolve()
+    image.addEventListener('load', resolve, { once: true })
+    image.addEventListener('error', resolve, { once: true })
+  })
+}
+
+function Portfolio() {
+  const { reducedMotion } = useMotionPreferences()
+  const [playIntro] = useState(() => shouldPlayIntro(reducedMotion))
+  const [introReady, setIntroReady] = useState(!playIntro)
+  useAnchorNavigation(reducedMotion)
+  useInitialHash()
+
+  const tasks = useMemo(() => {
+    const list = [
+      { id: 'fonts', run: () => document.fonts?.ready },
+      { id: 'portrait', run: waitForHeroPortrait },
+    ]
+    if (supportsStudioRendering()) list.push({ id: 'scene', run: loadHeroScene })
+    return list
+  }, [])
+
+  function completeIntro() {
+    try {
+      sessionStorage.setItem(INTRO_KEY, '1')
+    } catch {
+      // Storage can be unavailable in private modes; the intro simply plays again next time.
+    }
+    setIntroReady(true)
+  }
+
+  return (
+    <>
+      <span id="top" tabIndex={-1} className="sr-only">
+        Top of page
+      </span>
+      <a className="skip-link" href="#main">
+        Skip to content
+      </a>
+      {playIntro && <Preloader tasks={tasks} onComplete={completeIntro} />}
+      <Navbar visible={introReady} />
+      <main id="main" data-page-shell inert={!introReady}>
+        <Hero introReady={introReady} />
+        <About />
+        <Achievements />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Architecture />
+        <Education />
+        <Contact />
+      </main>
+      <Footer />
+    </>
+  )
+}
 
 export default function App() {
+  if (DesignSystemPreview && new URLSearchParams(window.location.search).has('design-system')) {
+    return (
+      <Suspense fallback={null}>
+        <DesignSystemPreview />
+      </Suspense>
+    )
+  }
   return (
-    <main className="foundation flex min-h-svh flex-col items-center justify-center px-4 py-[min(6svh,3rem)] text-center">
-      <div className="monogram" aria-hidden="true">
-        AR.
-      </div>
-
-      <h1 className="mt-[min(4svh,2rem)] text-[clamp(2.2rem,10.5vw,4.75rem)] leading-tight font-semibold tracking-[-0.025em]">
-        Ankita Rajpoot
-      </h1>
-      <p className="mt-2 text-base text-slate-300 sm:text-xl">
-        Backend Developer <span className="text-muted">—</span>{' '}
-        <span className="text-accent">PHP &amp; Laravel</span>
-      </p>
-
-      <p className="mt-[min(6svh,3rem)] flex items-center gap-2 text-sm text-muted sm:text-base">
-        <Terminal aria-hidden="true" size={18} />
-        Portfolio development environment
-      </p>
-      <p className="mt-4 inline-flex items-center gap-3 rounded-full border border-accent/20 bg-surface/70 px-5 py-2.5 font-mono text-xs text-accent sm:text-sm">
-        <span className="size-1.5 rounded-full bg-accent shadow-[0_0_9px_#00d9ff]" />
-        Phase 01 — Foundation Ready
-      </p>
-
-      <ul
-        aria-label="Development stack"
-        className="mt-[min(6svh,3rem)] flex flex-wrap justify-center gap-y-2 font-mono text-xs text-muted sm:text-sm"
-      >
-        {technologies.map((name) => (
-          <li key={name} className="px-[2vw] not-first:border-l not-first:border-muted/25 sm:px-5">
-            {name}
-          </li>
-        ))}
-      </ul>
-    </main>
+    <MotionPreferencesProvider>
+      <Portfolio />
+    </MotionPreferencesProvider>
   )
 }

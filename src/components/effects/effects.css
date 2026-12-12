@@ -1,0 +1,84 @@
+@layer components {
+  .ambient-glow,
+  .grid-background,
+  .particle-field,
+  .spotlight,
+  .noise-texture {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+  }
+
+  .ambient-glow {
+    background: radial-gradient(ellipse at center, var(--glow), transparent 69%);
+  }
+  .grid-background {
+    background-image:
+      linear-gradient(to right, var(--color-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--color-line) 1px, transparent 1px);
+    background-size: var(--grid-size, 3rem) var(--grid-size, 3rem);
+    background-position: center;
+    mask-image: radial-gradient(ellipse, black 5%, transparent 75%);
+  }
+  .noise-texture {
+    opacity: 0.034;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23noise)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+  }
+  .gradient-orb {
+    pointer-events: none;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle at 32% 21%,
+      white,
+      var(--color-accent) 8%,
+      var(--color-accent-secondary) 36%,
+      var(--color-background) 73%
+    );
+    box-shadow:
+      inset -2px -2px 4px var(--color-accent-secondary),
+      0 0 24px var(--glow);
+  }
+  .spotlight {
+    background: radial-gradient(
+      circle 12rem at var(--spot-x, 50%) var(--spot-y, 0%),
+      var(--glow),
+      transparent
+    );
+    opacity: 0;
+    transition: opacity var(--control-duration) linear;
+  }
+  :is(:hover, :focus-within) > .spotlight {
+    opacity: 1;
+  }
+  .particle-field span {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 5px var(--color-accent);
+    opacity: 0.48;
+  }
+  .particle-field span:nth-child(3n) {
+    width: 1px;
+    height: 1px;
+  }
+  .particle-field[data-active='true'] span {
+    animation-name: drift;
+    animation-duration: 8s;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(4px);
+    opacity: 0.24;
+  }
+  to {
+    transform: translateY(-12px);
+    opacity: 0.88;
+  }
+}

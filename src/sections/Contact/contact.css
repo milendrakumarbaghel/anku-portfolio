@@ -1,0 +1,77 @@
+@layer components {
+  .contact {
+    background: linear-gradient(180deg, var(--color-background), var(--color-background-secondary));
+  }
+  .contact-glow {
+    inset: 0 10% auto;
+    height: 70%;
+    --glow: rgb(0 217 255 / 11%);
+  }
+  .contact-grid {
+    --grid-size: 3.5rem;
+    opacity: 0.4;
+    mask-image: radial-gradient(ellipse 50% 50% at 50% 30%, black, transparent 75%);
+  }
+  .contact-title {
+    margin-top: 1.25rem;
+    font-family: var(--font-display);
+    font-size: var(--text-display-lg);
+    font-weight: 600;
+    line-height: 1.04;
+    letter-spacing: -0.05em;
+    text-wrap: balance;
+  }
+  .contact-grid-cards {
+    display: grid;
+    gap: var(--spacing-grid);
+    max-width: 52rem;
+    margin: clamp(2.5rem, 5vw, 3.5rem) auto 0;
+  }
+  @media (min-width: 640px) {
+    .contact-grid-cards {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .contact-card {
+    padding: 0;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    min-height: 5.5rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: inherit;
+  }
+  a.contact-link:focus-visible {
+    outline-offset: -4px;
+  }
+  .contact-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.875rem;
+    color: var(--color-accent);
+    border: 1px solid var(--color-line-accent);
+    background: linear-gradient(145deg, rgb(0 217 255 / 14%), rgb(0 217 255 / 2%));
+  }
+  .contact-value {
+    font-weight: 600;
+    color: var(--color-primary);
+    overflow-wrap: anywhere;
+  }
+  .contact-arrow {
+    margin-left: auto;
+    flex: none;
+    color: var(--color-muted);
+    transition:
+      transform 0.25s var(--ease-standard),
+      color 0.25s;
+  }
+  a.contact-link:hover .contact-arrow {
+    color: var(--color-accent);
+    transform: translate(2px, -2px);
+  }
+}

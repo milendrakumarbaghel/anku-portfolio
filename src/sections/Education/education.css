@@ -1,0 +1,69 @@
+@layer components {
+  .education-track {
+    position: relative;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .education-list {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2rem);
+  }
+  .education-item {
+    position: relative;
+    display: grid;
+    gap: 1rem;
+    padding-left: 3.5rem;
+  }
+  .education-marker {
+    position: absolute;
+    left: 0;
+    top: 1.25rem;
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    color: var(--color-accent);
+    border: 1px solid var(--color-line-accent);
+    background: var(--color-background);
+    box-shadow:
+      0 0 0 6px var(--color-background),
+      0 0 20px -4px rgb(0 217 255 / 60%);
+  }
+  .education-path {
+    position: absolute;
+    left: 1.25rem;
+    top: 1.5rem;
+    bottom: 1.5rem;
+    width: 1px;
+    background: var(--color-line);
+  }
+  .education-path-fill {
+    position: absolute;
+    inset: 0;
+    transform-origin: top left;
+    background: linear-gradient(180deg, var(--color-accent), var(--color-accent-secondary));
+    box-shadow: 0 0 10px rgb(0 217 255 / 50%);
+  }
+  @media (min-width: 900px) {
+    .education-list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--spacing-grid);
+    }
+    .education-item {
+      padding-left: 0;
+      padding-top: 3.75rem;
+    }
+    .education-marker {
+      top: 0;
+      left: 1.5rem;
+    }
+    .education-path {
+      left: 2.75rem;
+      right: calc(50% - 2.75rem + var(--spacing-grid));
+      top: 1.25rem;
+      bottom: auto;
+      width: auto;
+      height: 1px;
+    }
+  }
+}

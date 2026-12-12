@@ -29,5 +29,24 @@ export default defineConfig({
     outDir: 'dist',
     assetsDir: 'assets',
     license: { fileName: 'third-party-licenses.md' },
+    // Named vendor chunks cache independently of app code. The 3D group is only requested
+    // by the lazily imported scenes, so it stays out of the initial load.
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react-vendor', test: /node_modules[\\/](react|react-dom|scheduler)[\\/]/ },
+            {
+              name: 'animation-vendor',
+              test: /node_modules[\\/](gsap|@gsap|motion|framer-motion|motion-dom|motion-utils|lenis)[\\/]/,
+            },
+            {
+              name: 'three-vendor',
+              test: /node_modules[\\/](three|@react-three|postprocessing|three-stdlib|three-mesh-bvh|maath|troika-[^\\/]+|stats-gl|camera-controls|meshline|zustand|its-fine|suspend-react)[\\/]/,
+            },
+          ],
+        },
+      },
+    },
   },
 })
