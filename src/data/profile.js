@@ -28,12 +28,12 @@ export const hero = {
 
 export const portraits = {
   hero: {
-    alt: 'Ankita Rajpoot smiling, wearing a black top with puffed sleeves.',
+    alt: 'Stylized cartoon portrait of Ankita Rajpoot smiling in a black puffed-sleeve top and skirt.',
     width: 560,
     height: 700,
   },
   about: {
-    alt: 'Ankita Rajpoot standing indoors in a plum embroidered kurta with a black dupatta.',
+    alt: 'Stylized cartoon portrait of Ankita Rajpoot smiling in a plum embroidered kurta with a black dupatta.',
     width: 440,
     height: 550,
   },
