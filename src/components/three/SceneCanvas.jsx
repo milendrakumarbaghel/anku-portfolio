@@ -4,6 +4,7 @@ import { PerformanceMonitor } from '@react-three/drei'
 import { Bloom, EffectComposer, ToneMapping } from '@react-three/postprocessing'
 import { ToneMappingMode } from 'postprocessing'
 import { camera as defaultCamera, dprByQuality } from '@/config/scene.config'
+import { useMediaQuery } from '@/hooks/useMediaQuery'
 import { constrainedDevice } from '@/utils/device'
 
 function SceneLifecycle({ onReady, onFallback }) {
@@ -48,29 +49,31 @@ export default function SceneCanvas({
   eventSource,
   className,
 }) {
-  const [lightweight, setLightweight] = useState(() => quality === 'low' || constrainedDevice())
-  const dpr = lightweight ? dprByQuality.low : dprByQuality.high
+  const [declined, setDeclined] = useState(false)
+  const compact = useMediaQuery('(max-width: 480px)')
+  const limited = constrainedDevice() || declined
+  const lightweight = quality === 'low' || limited
+  // Keep phone geometry and lighting inexpensive while preserving fine curves on dense panels.
+  const density = limited ? 'low' : compact ? 'compact' : quality
   return (
     <div className="relative size-full">
       <Canvas
         className={className}
         camera={camera}
-        dpr={dpr}
+        dpr={dprByQuality[density]}
         frameloop={active ? 'always' : 'never'}
-        gl={{ alpha: true, antialias: !lightweight, powerPreference: 'high-performance' }}
+        gl={{ alpha: true, antialias: true, powerPreference: 'high-performance' }}
         eventSource={eventSource}
         eventPrefix={eventSource ? 'client' : undefined}
       >
         <SceneLifecycle onReady={onReady} onFallback={onFallback} />
         {typeof children === 'function' ? children({ lightweight }) : children}
+        {density !== 'low' && <PerformanceMonitor onDecline={() => setDeclined(true)} />}
         {!lightweight && (
-          <>
-            <PerformanceMonitor onDecline={() => setLightweight(true)} />
-            <EffectComposer multisampling={2}>
-              <Bloom intensity={bloom} luminanceThreshold={1} levels={3} mipmapBlur />
-              <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
-            </EffectComposer>
-          </>
+          <EffectComposer multisampling={2}>
+            <Bloom intensity={bloom} luminanceThreshold={1} levels={3} mipmapBlur />
+            <ToneMapping mode={ToneMappingMode.ACES_FILMIC} />
+          </EffectComposer>
         )}
       </Canvas>
       {overlay && (

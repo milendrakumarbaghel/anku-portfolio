@@ -12,6 +12,7 @@ import {
   Workflow,
 } from 'lucide-react'
 import { techIcons } from '@/data/technologies'
+import './technology.css'
 
 const generic = {
   server: Server,
@@ -27,13 +28,20 @@ const generic = {
   graduation: GraduationCap,
 }
 
-// Renders a technology mark in the current text color. Decorative by default.
-export function TechIcon({ name, size = 24, className, strokeWidth = 1.75, ...props }) {
+// One vector source for scene tiles, chips and detail headings.
+export function TechIcon({
+  name,
+  size = 24,
+  className,
+  strokeWidth = name === 'mysql' ? 1.4 : 1.75,
+  ...props
+}) {
   const icon = techIcons[name]
   const shared = {
     width: size,
     height: size,
     viewBox: '0 0 24 24',
+    'data-icon': name,
     className,
     'aria-hidden': true,
     focusable: false,
@@ -42,7 +50,7 @@ export function TechIcon({ name, size = 24, className, strokeWidth = 1.75, ...pr
 
   if (icon?.kind === 'brand') {
     return (
-      <svg {...shared} fill="currentColor">
+      <svg {...shared} fill="currentColor" strokeLinejoin="round">
         <path d={icon.path} />
       </svg>
     )
@@ -81,17 +89,15 @@ export function LinkedInIcon({ size = 20, className }) {
       width={size}
       height={size}
       viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.75"
-      strokeLinecap="round"
+      fill="currentColor"
       className={className}
       aria-hidden="true"
       focusable="false"
     >
-      <rect x="3" y="3" width="18" height="18" rx="4" />
-      <path d="M8 11v6M12 17v-3.5a2.5 2.5 0 0 1 5 0V17M12 11v6" />
-      <circle cx="8" cy="7.75" r="0.6" fill="currentColor" />
+      <path
+        fillRule="evenodd"
+        d="M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm1.25 7.7h2.8V19h-2.8ZM6.65 5a1.65 1.65 0 1 0 0 3.3 1.65 1.65 0 0 0 0-3.3ZM10 9.7h2.7V11a3.15 3.15 0 0 1 2.9-1.55c2.65 0 3.4 1.65 3.4 4.25V19h-2.85v-4.85c0-1.1-.15-2.25-1.55-2.25-1.45 0-1.75 1.1-1.75 2.2V19H10Z"
+      />
     </svg>
   )
 }

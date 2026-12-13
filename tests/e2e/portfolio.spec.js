@@ -42,6 +42,7 @@ test.describe('Ankita Rajpoot Portfolio E2E', () => {
         timeout: 15_000,
       })
       .toBe('ready')
+    await expect(page.locator('.hero-stage .tech-tile svg')).toHaveCount(5)
 
     // Reload preserves skipped state in same session
     await page.reload({ waitUntil: 'load' })
@@ -49,6 +50,17 @@ test.describe('Ankita Rajpoot Portfolio E2E', () => {
 
     // Skills filtering & selection
     await page.locator('#skills').scrollIntoViewIfNeeded()
+    await expect(page.locator('.skills-stage [data-scene-state]')).toHaveAttribute(
+      'data-scene-state',
+      'ready',
+      { timeout: 15_000 },
+    )
+    await expect(page.locator('.skills-node .tech-tile svg')).toHaveCount(7)
+    const angular = page.getByRole('button', { name: 'Select Angular' })
+    await angular.focus()
+    await page.keyboard.press('Enter')
+    await expect(angular).toHaveAttribute('aria-pressed', 'true')
+    await expect(page.locator('#skill-detail h3')).toHaveText('Angular')
     await page.getByRole('button', { name: 'Database', exact: true }).click()
     await expect(page.locator('#skill-detail h3')).toHaveText('MySQL')
     await page.getByRole('button', { name: 'SQL', exact: true }).click()
@@ -98,6 +110,56 @@ test.describe('Ankita Rajpoot Portfolio E2E', () => {
 
     expect(pageErrors).toEqual([])
     expect(consoleErrors).toEqual([])
+  })
+
+  test('keeps the vector tiles and selection beam aligned for an entire orbit', async ({
+    page,
+  }) => {
+    // Drive the same phase as WebGL without waiting for a two-minute revolution.
+    await page.emulateMedia({ reducedMotion: 'reduce' })
+    await page.goto('/?no-webgl#skills')
+    const plane = page.locator('.skills-plane')
+    await expect(plane.locator('.tech-tile svg')).toHaveCount(7)
+    await expect(page.locator('.hero-stage .tech-tile svg')).toHaveCount(5)
+    await page.evaluate(() => document.fonts.ready)
+    for (const viewport of VIEWPORTS) {
+      await page.setViewportSize(viewport)
+      const error = await plane.evaluate((plane) => {
+        const stage = plane.parentElement.getBoundingClientRect()
+        const tiles = [...plane.querySelectorAll('.tech-tile')]
+        const selected = plane.querySelector('[aria-pressed="true"]')
+        const beam = plane.querySelector('.skills-beam line')
+        for (let angle = 0; angle < 360; angle += 5) {
+          plane.style.setProperty('--phase', angle + 'deg')
+          const boxes = tiles.map((tile) => tile.getBoundingClientRect())
+          for (const [i, a] of boxes.entries()) {
+            if (
+              a.left < stage.left ||
+              a.right > stage.right ||
+              a.top < stage.top ||
+              a.bottom > stage.bottom
+            )
+              return 'Clipped ' + tiles[i].textContent + ' at ' + angle
+            for (const b of boxes.slice(i + 1)) {
+              if (a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top)
+                return 'Overlap at ' + angle
+            }
+          }
+          const end = new DOMPoint(beam.x2.baseVal.value, 0).matrixTransform(beam.getScreenCTM())
+          const target = selected.getBoundingClientRect()
+          if (
+            Math.hypot(
+              end.x - target.left - target.width / 2,
+              end.y - target.top - target.height / 2,
+            ) > 1
+          )
+            return 'Detached beam at ' + angle
+        }
+        plane.style.removeProperty('--phase')
+        return null
+      })
+      expect(error, `Orbit at ${viewport.width}px`).toBeNull()
+    }
   })
 
   test('supports deep links, reduced motion, and forced no-webgl fallback', async ({ page }) => {

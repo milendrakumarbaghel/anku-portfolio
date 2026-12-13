@@ -1,9 +1,10 @@
-import { lazy, useMemo, useState } from 'react'
+import { lazy, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { ArrowUpRight, MousePointerClick } from 'lucide-react'
 import { ScrollReveal } from '@/components/animations'
 import { SectionHeader } from '@/components/common/SectionHeader'
 import { TechIcon } from '@/components/ui/TechIcon'
+import { TechTile } from '@/components/ui/TechTile'
 import { LazyScene } from '@/components/three/LazyScene'
 import { animation } from '@/config/animation.config'
 import { projectById } from '@/data/projects'
@@ -12,85 +13,112 @@ import { useMotionPreferences } from '@/hooks/useMotionPreferences'
 import './skills.css'
 
 const SkillsScene = lazy(() => import('@/scenes/skills/SkillsScene'))
-const orbitNodes = skills.filter((skill) => skill.orbit !== undefined)
-const orbitIds = new Set(orbitNodes.map((node) => node.id))
+// All three tracks share one phase. Equal angular slots keep neighbouring buttons apart
+// throughout a full revolution, even when their radii differ or the stage is tall.
+const radii = [0.86, 0.93, 1]
+const orbitNodes = skills
+  .filter((skill) => skill.orbit !== undefined)
+  .map((skill, index, group) => ({
+    ...skill,
+    radius: radii[skill.orbit],
+    offset: ((index - 0.5) / group.length - 0.25) * 2 * Math.PI,
+  }))
 
-// Nodes to highlight for a selection: the skill itself if it orbits, plus related orbit nodes.
-function relatedNodesFor(skill) {
-  return (skill?.related ?? []).filter((id) => orbitIds.has(id))
-}
-
-const ellipses = [
-  { rx: 118, ry: 40 },
-  { rx: 184, ry: 64 },
-  { rx: 252, ry: 88 },
-]
-const phases = [0.4, 1.3, 2.2]
-
-function fallbackLayout() {
-  return Object.fromEntries(
-    orbitNodes.map((node) => {
-      const group = orbitNodes.filter((item) => item.orbit === node.orbit)
-      const angle = (group.indexOf(node) / group.length) * Math.PI * 2 + phases[node.orbit]
-      const { rx, ry } = ellipses[node.orbit]
-      return [node.id, { x: 300 + Math.cos(angle) * rx, y: 210 + Math.sin(angle) * ry }]
-    }),
-  )
-}
-const layout = fallbackLayout()
-
-// Equivalent 2D ecosystem for reduced motion, low-capability devices and WebGL failure.
-function OrbitFallback({ selected, category, related, onSelect }) {
-  const targets = orbitIds.has(selected) ? [selected, ...related] : related
+function OrbitFallback() {
   return (
-    <svg className="skills-fallback" viewBox="0 0 600 420" aria-hidden="true">
+    <svg className="skills-fallback" viewBox="-100 -100 200 200" aria-hidden="true">
       <defs>
-        <radialGradient id="skills-core" cx="0.4" cy="0.35">
-          <stop offset="0" stopColor="#bdfaff" />
-          <stop offset="0.35" stopColor="#00d9ff" />
-          <stop offset="1" stopColor="#0b3442" />
+        <radialGradient id="skills-glass" cx="0.33" cy="0.24" r="0.76">
+          <stop stopColor="#dffbff" stopOpacity="0.46" />
+          <stop offset="0.35" stopColor="#00d9ff" stopOpacity="0.16" />
+          <stop offset="0.8" stopColor="#0a1823" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#00d9ff" stopOpacity="0.32" />
         </radialGradient>
       </defs>
-      {ellipses.map(({ rx, ry }) => (
-        <ellipse key={rx} cx="300" cy="210" rx={rx} ry={ry} className="skills-fallback-orbit" />
-      ))}
-      {targets.map((id) => (
-        <line
-          key={id}
-          x1="300"
-          y1="210"
-          x2={layout[id].x}
-          y2={layout[id].y}
-          className="skills-fallback-beam"
-        />
-      ))}
-      <circle cx="300" cy="210" r="46" className="skills-fallback-shell" />
-      <polygon
-        points="300,180 326,195 326,225 300,240 274,225 274,195"
-        className="skills-fallback-core"
-      />
-      <circle cx="300" cy="210" r="11" fill="url(#skills-core)" />
-      {orbitNodes.map((node) => {
-        const { x, y } = layout[node.id]
-        const dimmed =
-          category !== 'all' && node.category !== category && !targets.includes(node.id)
-        return (
-          <g
-            key={node.id}
-            className="skills-fallback-node"
-            data-selected={node.id === selected}
-            data-dimmed={dimmed}
-            onClick={() => onSelect(node.id)}
-          >
-            <rect x={x - 22} y={y - 22} width="44" height="44" rx="11" />
-            <TechIcon name={node.icon} size={22} x={x - 11} y={y - 11} />
-            <text x={x} y={y + 38} textAnchor="middle">
-              {node.name}
-            </text>
-          </g>
-        )
-      })}
+      <g fill="none" stroke="#79ebff" strokeWidth="1.4">
+        <ellipse rx="95" ry="48" transform="rotate(40)" opacity="0.6" />
+        <circle r="75" fill="url(#skills-glass)" />
+        <g strokeLinejoin="round">
+          <path d="M0-61 54-30 54 30 0 61-54 30-54-30Z" fill="#0a263a" />
+          <path d="M0-61 28-16-28-16Z" fill="#46768a" />
+          <path d="M0-61 54-30 28-16ZM-54-30-28-16-54 30Z" fill="#21667e" />
+          <path d="M-28-16 28-16 0 33Z" fill="#0e4259" />
+          <path d="M-54-30-28-16 0 33-54 30ZM54-30 28-16 0 33 54 30Z" fill="#071720" />
+          <path d="M0 33V61" />
+        </g>
+        <ellipse rx="94" ry="41" transform="rotate(-33)" />
+      </g>
     </svg>
+  )
+}
+
+function SkillOrbit({ selected, category, onSelect }) {
+  const plane = useRef(null)
+  const [hovered, setHovered] = useState(null)
+  const [focused, setFocused] = useState(null)
+  const target = orbitNodes.find((node) => node.id === (focused || hovered || selected.id))
+  const active = (node) => node.id === selected.id || selected.related?.includes(node.id)
+
+  return (
+    <div className="skills-system">
+      <div ref={plane} className="skills-plane">
+        <svg
+          className="skills-tracks"
+          viewBox="-100 -100 200 200"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="skills-track" x2="0.85" y2="1">
+              <stop stopColor="#7aeaff" stopOpacity="0.55" />
+              <stop offset="0.42" stopColor="#0891b2" stopOpacity="0.24" />
+              <stop offset="0.85" stopColor="#00d9ff" stopOpacity="0.58" />
+              <stop offset="1" stopColor="#c1faff" stopOpacity="0.32" />
+            </linearGradient>
+          </defs>
+          <g transform="matrix(1 -0.1 0 1 0 0)">
+            {radii.map((radius) => (
+              <circle key={radius} r={radius * 100} fill="none" stroke="url(#skills-track)" />
+            ))}
+            {orbitNodes.filter(active).map((node) => (
+              <g key={node.id} className="skills-beam" style={{ '--offset': `${node.offset}rad` }}>
+                <line x2={node.radius * 100} />
+                <line x2={node.radius * 100} pathLength="1" className="skills-pulse" />
+              </g>
+            ))}
+          </g>
+        </svg>
+        {orbitNodes.map((node) => (
+          <button
+            key={node.id}
+            className="skills-node"
+            type="button"
+            style={{ '--offset': `${node.offset}rad`, '--radius': node.radius }}
+            data-dimmed={category !== 'all' && node.category !== category && !active(node)}
+            aria-label={`Select ${node.name}`}
+            aria-pressed={node.id === selected.id}
+            aria-controls="skill-detail"
+            onClick={() => onSelect(node.id)}
+            onPointerEnter={(event) => {
+              if (event.pointerType !== 'touch') setHovered(node.id)
+            }}
+            onPointerLeave={() => setHovered(null)}
+            onFocus={(event) => {
+              if (event.currentTarget.matches(':focus-visible')) setFocused(node.id)
+            }}
+            onBlur={() => setFocused(null)}
+          >
+            <TechTile name={node.icon} label={node.name} data-selected={node.id === selected.id} />
+          </button>
+        ))}
+      </div>
+      <LazyScene
+        className="size-full"
+        scene={SkillsScene}
+        sceneProps={{ plane, focus: target?.offset, paused: Boolean(focused || hovered) }}
+        fallback={<OrbitFallback />}
+      />
+    </div>
   )
 }
 
@@ -108,7 +136,7 @@ function SkillDetail({ skill }) {
       >
         <div className="flex items-center gap-4">
           <span className="skills-detail-icon">
-            <TechIcon name={skill.icon} size={28} />
+            <TechIcon name={skill.icon} size={32} />
           </span>
           <div>
             <p className="technical text-accent">{categoryLabel[skill.category]}</p>
@@ -158,7 +186,6 @@ export function Skills() {
     [category],
   )
   const selected = skills.find((skill) => skill.id === selectedId)
-  const related = relatedNodesFor(selected)
 
   function choose(nextCategory) {
     setCategory(nextCategory)
@@ -214,25 +241,7 @@ export function Skills() {
 
         <div className="skills-layout">
           <ScrollReveal className="skills-stage glass-panel">
-            <LazyScene
-              className="size-full"
-              scene={SkillsScene}
-              sceneProps={{
-                nodes: orbitNodes,
-                selected: selectedId,
-                category,
-                relatedNodes: related,
-                onSelect: selectFromScene,
-              }}
-              fallback={
-                <OrbitFallback
-                  selected={selectedId}
-                  category={category}
-                  related={related}
-                  onSelect={selectFromScene}
-                />
-              }
-            />
+            <SkillOrbit selected={selected} category={category} onSelect={selectFromScene} />
             <p className="skills-hint technical">
               <MousePointerClick size={14} aria-hidden="true" />
               Select a node or use the list
@@ -251,7 +260,7 @@ export function Skills() {
                       aria-controls="skill-detail"
                       onClick={() => setSelectedId(skill.id)}
                     >
-                      <TechIcon name={skill.icon} size={16} />
+                      <TechIcon name={skill.icon} size={20} />
                       {skill.name}
                     </button>
                   </li>

@@ -1,7 +1,6 @@
-import { siAngular, siHtml5, siJavascript, siJquery, siLaravel, siMysql, siPhp } from 'simple-icons'
+import { siAngular, siHtml5, siJavascript, siJquery, siLaravel, siPhp } from 'simple-icons'
 
-// Brand marks come from Simple Icons (CC0-1.0). They are rendered in the site's monochrome
-// palette instead of brand colors. Generic concepts use 24×24 stroke paths drawn for this project.
+// Filled brand marks from Simple Icons (CC0-1.0) and small-size 24×24 line drawings.
 const brand = (icon) => ({ kind: 'brand', path: icon.path, title: icon.title })
 
 const stroke = (paths) => ({ kind: 'stroke', paths })
@@ -9,7 +8,12 @@ const stroke = (paths) => ({ kind: 'stroke', paths })
 export const techIcons = {
   php: brand(siPhp),
   laravel: brand(siLaravel),
-  mysql: brand(siMysql),
+  // The full MySQL wordmark duplicates the label and is illegible at chip sizes.
+  mysql: stroke([
+    'M3.8 6.2C2.4 4.2 1.1 3.4 1.7 2.3c.6-1.1 3.1.1 4.2 1.1 4.3-.1 8.6 3.4 10.4 7.7l1.6 3.5c1.9.7 3.7 1.9 4.8 3.4-1.6.1-2.8.3-4.2.9 1 1.4 2.3 1.7 3.4 3',
+    'M3.8 6.2c.7 1.9.9 3.2 2.2 4.8-1.1 2.9-.5 5.6 1.2 6.4.1-1.7.4-3 1.2-4 1.1 2.6 2.6 4 4 5',
+    'M6.1 6.3l.3.4',
+  ]),
   javascript: brand(siJavascript),
   angular: brand(siAngular),
   jquery: brand(siJquery),

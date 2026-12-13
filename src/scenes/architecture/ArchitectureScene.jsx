@@ -193,7 +193,6 @@ function ArchitectureNode({ node, active, onInspect, labelRefs }) {
   })
   return (
     <group
-      ref={group}
       position={toWorld(node.position)}
       onClick={(event) => {
         event.stopPropagation()
@@ -202,7 +201,9 @@ function ArchitectureNode({ node, active, onInspect, labelRefs }) {
       onPointerOver={() => (document.body.style.cursor = 'pointer')}
       onPointerOut={() => (document.body.style.cursor = '')}
     >
-      <Shape kind={node.kind} active={active} />
+      <group ref={group}>
+        <Shape kind={node.kind} active={active} />
+      </group>
       <group ref={labelAnchor} position={[0, 1.55, 0]} />
     </group>
   )
@@ -288,35 +289,22 @@ function Packet({ path, stepKey }) {
   )
 }
 
+// Offset the framing towards the nearer end of the row to leave room for the database.
+const center = new Vector3(0.85, 0, 0)
+
 function Rig({ focus }) {
-  const look = useMemo(() => new Vector3(), [])
-  const goal = useMemo(() => new Vector3(), [])
-  useFrame(({ camera, size }, delta) => {
-    const step = Math.min(delta, 0.05)
-    goal.set(0, 0, 0)
-    if (focus) goal.copy(toWorld(nodeById[focus].position)).multiplyScalar(0.25)
-    look.lerp(goal, 1 - Math.exp(-2.5 * step))
-    const zoom = size.width / size.height < 1.4 ? 1.3 : 1
-    camera.position.x = MathUtils.damp(
-      camera.position.x,
-      (cameras.architecture.position[0] + look.x) * zoom,
-      2.5,
-      step,
-    )
-    camera.position.y = MathUtils.damp(
-      camera.position.y,
-      cameras.architecture.position[1] * zoom,
-      2.5,
-      step,
-    )
-    camera.position.z = MathUtils.damp(
-      camera.position.z,
-      (cameras.architecture.position[2] + look.z) * zoom,
-      2.5,
-      step,
-    )
+  const look = useMemo(() => center.clone(), [])
+  const goal = useMemo(
+    () => (focus ? toWorld(nodeById[focus].position).multiplyScalar(0.08).add(center) : center),
+    [focus],
+  )
+  // Run before the labels project, so both the overlay and the meshes use the same camera pose.
+  useFrame(({ camera }, delta) => {
+    look.lerp(goal, 1 - Math.exp(-3 * Math.min(delta, 0.05)))
+    camera.position.fromArray(cameras.architecture.position).add(look)
     camera.lookAt(look)
-  })
+    camera.updateMatrixWorld()
+  }, -1)
   return null
 }
 

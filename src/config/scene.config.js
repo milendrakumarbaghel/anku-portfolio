@@ -6,16 +6,16 @@ export const camera = { position: [0, 0, 12], fov: 37, near: 0.1, far: 40 }
 export const cameras = {
   hero: { position: [0, 0.2, 11], fov: 34, near: 0.1, far: 60 },
   skills: { position: [0, 2.6, 12.5], fov: 38, near: 0.1, far: 60 },
-  architecture: { position: [9, 9.5, 11], fov: 30, near: 0.1, far: 80 },
+  architecture: { position: [9, 11.5, 10], fov: 30, near: 0.1, far: 80 },
 }
 
-// Device pixel ratio bounds per quality tier.
-export const dprByQuality = { high: [1, 1.75], low: [1, 1.25] }
+// Small displays can use more samples per CSS pixel within a desktop-sized buffer.
+export const dprByQuality = { high: [1.25, 2], compact: [1, 3], low: [1, 1.5] }
 
 // Particle and geometry budgets per quality tier.
 export const budgets = {
-  high: { particles: 260, segments: 160, transmission: true },
-  low: { particles: 90, segments: 72, transmission: false },
+  high: { particles: 260, segments: 192 },
+  low: { particles: 90, segments: 112 },
 }
 
 // The softboxes face the origin. Thin strips create the long glints along the bevels.
