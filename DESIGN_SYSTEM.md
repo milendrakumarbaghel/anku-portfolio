@@ -58,7 +58,7 @@ Allow the hero to grow with its content. Keep the portrait dimensions stable whi
 
 | Component | Design and interaction |
 | --- | --- |
-| AR monogram and preloader | Design an original single-color AR mark that reads at `24px` and enlarges for the brief intro. Pair it with the site name in the header. Keep the mark decorative when the name already labels the link. |
+| Portrait icon | Use a tight circular crop of Ankita’s face with a thin cyan rim for the favicon, navbar, mobile menu, preloader and footer. Keep the image decorative when the name already labels the link. |
 | Floating navigation | Use a dark, high-contrast capsule and mark the active section with a distinct underline or shape. Use a labelled disclosure menu where the full link row no longer fits. |
 | Buttons and links | Use filled cyan for the primary action and an outlined surface for the secondary action. Keep link purpose visible. Preserve the target and focus geometry when the visual layer responds to hover. |
 | Hero and About portraits | Place hero orbit lines and technology cards around the subject. Use a simple editorial frame for an About portrait so the two images have distinct roles. |

@@ -222,7 +222,17 @@ test.describe('Ankita Rajpoot Portfolio E2E', () => {
   test('exposes SEO metadata and protects private references', async ({ page, request }) => {
     await page.goto('/', { waitUntil: 'domcontentloaded' })
     await expect(page).toHaveTitle('Ankita Rajpoot | Backend Developer')
-    await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/icons/favicon.svg')
+    const favicon = page.locator('link[rel="icon"]')
+    await expect(favicon).toHaveAttribute('href', '/icons/ankita.png?v=full')
+    await expect(favicon).toHaveAttribute('sizes', '128x128')
+    await expect(favicon).toHaveAttribute('type', 'image/png')
+    const dimensions = await favicon.evaluate(async (link) => {
+      const image = new Image()
+      image.src = link.href
+      await image.decode()
+      return [image.naturalWidth, image.naturalHeight]
+    })
+    expect(dimensions).toEqual([128, 128])
     await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
       'content',
       '/images/og-preview.png',

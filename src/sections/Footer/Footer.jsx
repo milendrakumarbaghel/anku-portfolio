@@ -1,7 +1,7 @@
 import { useRef } from 'react'
 import { ArrowUp } from 'lucide-react'
 import { gsap, useGSAP } from '@/components/animations/gsap'
-import { Monogram } from '@/components/common/Monogram'
+import { PortraitMark } from '@/components/common/PortraitMark'
 import { LinkedInIcon } from '@/components/ui/TechIcon'
 import { contact } from '@/data/contact'
 import { navigation } from '@/data/navigation'
@@ -35,7 +35,7 @@ export function Footer() {
       <div className="container-shell max-w-page">
         <div className="footer-top">
           <div className="flex items-center gap-4">
-            <Monogram className="w-12" />
+            <PortraitMark className="size-12" />
             <div>
               <p className="font-display text-lg font-semibold">{profile.name}</p>
               <p className="body-sm text-muted">

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, stagger, useIsPresent } from 'motion/react'
 import { ArrowUpRight, Download, Menu, X } from 'lucide-react'
-import { Monogram } from '@/components/common/Monogram'
+import { PortraitMark } from '@/components/common/PortraitMark'
 import { Magnetic } from '@/components/animations'
 import { animation } from '@/config/animation.config'
 import { contact } from '@/data/contact'
@@ -98,7 +98,7 @@ function MobileMenu({ active, onClose }) {
       >
         <div className="flex items-center justify-between">
           <span className="flex items-center gap-3">
-            <Monogram className="w-9" />
+            <PortraitMark className="size-9" />
             <span className="font-display font-semibold">{profile.name}</span>
           </span>
           <button
@@ -174,7 +174,7 @@ export function Navbar({ visible = true }) {
       >
         <nav aria-label="Primary" className="site-nav">
           <a href="#home" className="nav-brand" onClick={() => getLenis()?.start()}>
-            <Monogram className="w-10" />
+            <PortraitMark />
             <span className="font-display text-[1.0625rem] font-semibold tracking-[-0.02em] max-sm:sr-only">
               {profile.name}
             </span>

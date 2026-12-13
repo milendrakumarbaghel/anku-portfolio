@@ -67,7 +67,7 @@ Vite outputs bundled third-party license notices to `dist/third-party-licenses.m
 
 ```text
 public/
-  icons/         favicon.svg (AR monogram)
+  icons/         ankita.png (192×192 circular face portrait for the favicon and site branding)
   images/        og-preview.png (social sharing card)
   robots.txt     crawler policy
 references/      private local prototype, résumés and original photos (gitignored)
@@ -118,7 +118,7 @@ This application is a pure static frontend build with no backend API, database, 
 ### Production verification checklist
 
 - Verify `dist/` excludes `references/` PDFs, prototype images, and raw portrait PNGs.
-- Verify `/`, `/icons/favicon.svg`, `/images/og-preview.png`, and `/robots.txt` return HTTP 200.
+- Verify `/`, `/icons/ankita.png`, `/images/og-preview.png`, and `/robots.txt` return HTTP 200.
 - Verify anchor navigation (`#about`, `#skills`, `#experience`, `#projects`, `#architecture`, `#education`, `#contact`), case-study dialogs, architecture simulation, reduced-motion mode, and `?no-webgl` fallback on the deployed URL.
 - Inspect browser console for zero runtime errors.
 

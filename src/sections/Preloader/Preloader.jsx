@@ -1,12 +1,12 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
-import { monogramPaths } from '@/components/common/monogramPaths'
+import { PortraitMark } from '@/components/common/PortraitMark'
 import { gsap, useGSAP } from '@/components/animations/gsap'
 import './preloader.css'
 
 const MAX_DURATION = 3200 // ms. The intro never blocks longer than this.
 const ASSEMBLY = 1.35 // s. Length of the shard assembly, independent of loading.
 
-// Six titanium shards meet in a hexagonal badge around the monogram.
+// Six titanium shards assemble behind the portrait.
 const center = [100, 100]
 const hexagon = Array.from({ length: 6 }, (_, index) => {
   const angle = (Math.PI / 3) * index - Math.PI / 2
@@ -82,11 +82,10 @@ export function Preloader({ tasks, onComplete }) {
           { strokeDashoffset: 0, duration: 0.7, ease: 'power2.inOut' },
           0.55,
         )
-        .fromTo(
-          '.preloader-mark path',
-          { strokeDashoffset: 1 },
-          { strokeDashoffset: 0, duration: 0.55, ease: 'power2.out', stagger: 0.12 },
-          0.7,
+        .from(
+          '.preloader-mark',
+          { opacity: 0, scale: 0.78, duration: 0.65, ease: 'power3.out' },
+          0.5,
         )
         .from('.preloader-meta', { opacity: 0, y: 8, duration: 0.4 }, 0.5)
     },
@@ -194,20 +193,8 @@ export function Preloader({ tasks, onComplete }) {
               pathLength="1"
               strokeDasharray="1"
             />
-            <g
-              className="preloader-mark"
-              transform="translate(64.5 78)"
-              stroke="url(#edge)"
-              strokeWidth="4.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              fill="none"
-            >
-              {Object.values(monogramPaths).map((d) => (
-                <path key={d} d={d} pathLength="1" strokeDasharray="1" />
-              ))}
-            </g>
           </svg>
+          <PortraitMark className="preloader-mark" />
         </div>
         <div className="preloader-meta">
           <p className="technical text-secondary">Ankita Rajpoot · Backend Developer</p>

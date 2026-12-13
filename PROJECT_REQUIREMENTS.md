@@ -21,8 +21,8 @@ Keep the originals in the private reference directory. The hero crop candidate i
 
 | Section | Required content and behavior |
 | --- | --- |
-| Cinematic preloader | Brief AR monogram introduction on eligible page loads. Essential content and navigation become available independent of optional assets and scene readiness. Reduced-motion mode and direct section links present the content immediately. |
-| Floating navigation | AR brand, anchor links, active-section indication, a contact route, and a touch-friendly mobile menu. Anchor destinations account for the header. Opening and closing the menu have predictable focus behavior. |
+| Cinematic preloader | Brief portrait reveal on eligible page loads. Essential content and navigation become available independent of optional assets and scene readiness. Reduced-motion mode and direct section links present the content immediately. |
+| Floating navigation | Circular portrait icon, anchor links, active-section indication, a contact route, and a touch-friendly mobile menu. Anchor destinations account for the header. Opening and closing the menu have predictable focus behavior. |
 | Hero | Name, role, a concise PHP/Laravel introduction, a primary link to projects, and the portrait composition with genuine real-time 3D. The static hero includes the same text and link. A résumé download requires an approved public copy. |
 | About | A complementary portrait and a short account of backend work, production support, feature ownership, collaboration, and mentoring. |
 | Achievements | Three clearly labeled figures covering experience, Bettor Fantasy’s production user base, and sports supported. Numbers are readable in the initial and reduced-motion states. |
@@ -32,7 +32,7 @@ Keep the originals in the private reference directory. The hero crop candidate i
 | Backend architecture | A labeled, illustrative request lifecycle with user-initiated playback and step navigation. Show client, Laravel API and validation, business logic, database, and response, with an illustrative payment branch. Provide an equivalent step-by-step text view. Use fictional payloads and local state only. |
 | Education | Both degrees with institution names and dates from the résumés. |
 | Contact and socials | Clear contact copy and approved links only. Withhold direct contact details, social links, and résumé downloads pending approval. This phase plans no form submission. |
-| Footer | AR monogram, role, useful navigation, approved links when available, and an accessible back-to-top action. |
+| Footer | Circular portrait icon, role, useful navigation, approved links when available, and an accessible back-to-top action. |
 
 ## Professional content baseline
 

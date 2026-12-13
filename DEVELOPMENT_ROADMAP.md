@@ -61,7 +61,7 @@ Phases 00 through 12 and Phase 13 deployment preparation are complete and verifi
 
 | Phase | Deliverable                    | Status & Verification Record                                                                                                                                                                                                                                                                                                                 |
 | ----- | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 03    | Preloader and navbar           | Complete. Bounded `AR` monogram hexagonal shard preloader (`MAX_DURATION = 3200ms`), skippable via button/pointer/key, `sessionStorage` guard, skipped on deep links and reduced motion. Floating capsule navbar with active section tracking, always-on animation mode (no play/pause toggle), and focus-trapped mobile menu.               |
+| 03    | Preloader and navbar           | Complete. Portrait fades in as six shards form a hexagon (`MAX_DURATION = 3200ms`). Skippable via button/pointer/key, guarded by `sessionStorage`, skipped on deep links and reduced motion. Floating capsule navbar with active section tracking, always-on animation mode (no play/pause toggle), and focus-trapped mobile menu.           |
 | 04    | Cinematic hero                 | Complete. Left-aligned identity/copy with stylized cartoon Hero cutout (`ankita-hero-cutout-560.webp` / `360.webp`) styled from `ankita-02.png` with transparent backdrop isolation, framed by WebGL rings, glass shards, request and response panels, and five floating SVG technology tiles. A static ring fallback shares the same tiles. |
 | 05    | About and achievements         | Complete. Asymmetric layout with stylized cartoon About derivative (`ankita-about.webp`) styled from `ankita-01.png`, first-person résumé biography, four achievement counters (`4+`, `50K+`, `7`, `1 → 10`) with WebKit-compatible gradient rendering, and four strength cards.                                                             |
 | 06    | Technical skills universe      | Complete. Interactive faceted 3D core, three SVG tracks, seven keyboard-accessible technology buttons, synchronized selection beams, category filters, skill list and detail panel. `OrbitFallback` supplies a static SVG core when needed.                                                                                                  |
@@ -100,8 +100,9 @@ Phases 00 through 12 and Phase 13 deployment preparation are complete and verifi
 
 **Deliverables**
 
-- Configured `index.html` with favicon (`/icons/favicon.svg`), theme color, Open Graph and Twitter card metadata using `/images/og-preview.png` (composed from Ankita's approved Hero portrait derivative), and résumé-accurate JSON-LD `Person` structured data.
-- Added `public/robots.txt`, `public/icons/favicon.svg`, `public/images/og-preview.png`, and `vercel.json` (build config, security headers, immutable asset cache headers).
+- Configured `index.html` with the theme color, Open Graph and Twitter card metadata using `/images/og-preview.png` (composed from Ankita's approved Hero portrait derivative), and résumé-accurate JSON-LD `Person` structured data.
+- Replaced the AR monogram with a circular crop of Ankita’s face framed by a thin cyan rim. The favicon, navbar, mobile menu, preloader and footer share the same 192×192 PNG (`public/icons/ankita.png`).
+- Added `public/robots.txt`, `public/images/og-preview.png`, and `vercel.json` (build config, security headers, immutable asset cache headers).
 - Verified `npm run build` produces `dist/` without `references/` files or unapproved contact details.
 - Documented Vercel deployment instructions, canonical URL / sitemap setup once the final domain is known, and production verification checklist in `README.md`.
 

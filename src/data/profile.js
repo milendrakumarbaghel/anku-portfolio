@@ -5,7 +5,6 @@ export const profile = {
   name: 'Ankita Rajpoot',
   firstName: 'Ankita',
   lastName: 'Rajpoot',
-  initials: 'AR',
   role: 'Backend Developer',
   specialization: ['PHP', 'Laravel', 'MySQL', 'REST APIs'],
   location: 'Indore, Madhya Pradesh, India',
